@@ -17,12 +17,12 @@ export interface Technology {
 }
 
 export const technologies: Technology[] = [
-  { name: "LangChain", logo: "/logos/langchain.svg" },
-  { name: "Python", logo: "/logos/python.svg" },
-  { name: "TypeScript", logo: "/logos/typescript.svg" },
-  { name: "Java", logo: "/logos/java.svg" },
-  { name: "C", logo: "/logos/c.svg" },
-  { name: "C++", logo: "/logos/cpp.svg" },
+  { name: "LangChain", logo: "logos/langchain.svg" },
+  { name: "Python", logo: "logos/python.svg" },
+  { name: "TypeScript", logo: "logos/typescript.svg" },
+  { name: "Java", logo: "logos/java.svg" },
+  { name: "C", logo: "logos/c.svg" },
+  { name: "C++", logo: "logos/cpp.svg" },
 ];
 
 export const experiences: Experience[] = [

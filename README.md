@@ -11,6 +11,12 @@ with `npm run dev`.
 
 Run `npm run build` to type-check and create a production build in `dist/`.
 
+## Deploying to GitHub Pages
+
+Set the repository's Pages source to **GitHub Actions**. The workflow in
+`.github/workflows/deploy.yml` builds the Vite site and deploys `dist/` whenever
+changes are pushed to `main`.
+
 ## Updating the content
 
 Edit `src/content.ts` to add employer names, dates, role details, project

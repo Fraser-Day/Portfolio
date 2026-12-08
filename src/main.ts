@@ -38,7 +38,7 @@ const technologyItems = technologies
   .map(
     ({ name, logo }) => `
       <li class="tech-item">
-        <img src="${logo}" alt="" width="42" height="42" decoding="async" />
+        <img src="${import.meta.env.BASE_URL}${logo}" alt="" width="42" height="42" decoding="async" />
         <span>${name}</span>
       </li>
     `,
@@ -55,7 +55,7 @@ app.innerHTML = `
         rel="noopener noreferrer"
         aria-label="LinkedIn profile (opens in a new tab)"
       >
-        <img src="/logos/linkedin.svg" alt="" width="24" height="24" />
+        <img src="${import.meta.env.BASE_URL}logos/linkedin.svg" alt="" width="24" height="24" />
       </a>
       <a
         href="https://github.com/Fraser-Day"
@@ -63,7 +63,7 @@ app.innerHTML = `
         rel="noopener noreferrer"
         aria-label="GitHub profile (opens in a new tab)"
       >
-        <img src="/logos/github.svg" alt="" width="24" height="24" />
+        <img src="${import.meta.env.BASE_URL}logos/github.svg" alt="" width="24" height="24" />
       </a>
     </nav>
   </header>
