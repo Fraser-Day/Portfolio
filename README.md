@@ -13,6 +13,8 @@ Run `npm run build` to type-check and create a production build in `dist/`.
 
 ## Updating the content
 
-Edit `src/content.ts` to add employer names, dates, role details, and project
-write-ups. Replace the short introduction and study details in `src/main.ts` as
-you decide what you want to share.
+Edit `src/content.ts` to add employer names, dates, role details, project
+write-ups, and technologies. Technology logos are stored in `public/logos/`.
+The logo SVGs come from Simple Icons, with Java from Devicon. Replace the short
+introduction and study details in `src/main.ts` as you decide what you want to
+share.

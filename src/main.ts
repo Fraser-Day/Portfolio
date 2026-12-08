@@ -1,5 +1,5 @@
 import "./style.css";
-import { experiences, projects } from "./content";
+import { experiences, projects, technologies } from "./content";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -34,13 +34,37 @@ const projectItems = projects
   )
   .join("");
 
+const technologyItems = technologies
+  .map(
+    ({ name, logo }) => `
+      <li class="tech-item">
+        <img src="${logo}" alt="" width="42" height="42" decoding="async" />
+        <span>${name}</span>
+      </li>
+    `,
+  )
+  .join("");
+
 app.innerHTML = `
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Fraser Day, home">FD<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
+    <nav class="social-links" aria-label="Social profiles">
+      <a
+        href="https://www.linkedin.com/in/fraser-day-/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn profile (opens in a new tab)"
+      >
+        <img src="/logos/linkedin.svg" alt="" width="24" height="24" />
+      </a>
+      <a
+        href="https://github.com/Fraser-Day"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub profile (opens in a new tab)"
+      >
+        <img src="/logos/github.svg" alt="" width="24" height="24" />
+      </a>
     </nav>
   </header>
 
@@ -51,13 +75,8 @@ app.innerHTML = `
         <h1 id="intro-title">Fraser Day - AI/Full-stack SWE.</h1>
         <p class="hero__summary">
           I’m Fraser, a software engineering student. Alongside university, I’ve
-          completed two summer internships and I’m currently on placement.
-          This is where I’ll share the work and what I learn along the way.
+          completed two summer internships and I’m currently on a year placement.
         </p>
-        <div class="hero__links">
-          <a class="text-link text-link--primary" href="#projects">See my projects</a>
-          <a class="text-link" href="#experience">Explore my experience</a>
-        </div>
       </div>
 
       <section class="journey" id="experience" aria-labelledby="journey-title">
@@ -68,13 +87,25 @@ app.innerHTML = `
       </section>
     </section>
 
+    <section class="tech-marquee" aria-label="Technology logos">
+      <div class="tech-marquee__viewport">
+        <div class="tech-marquee__track">
+          <ul class="tech-marquee__list">
+            ${technologyItems}
+          </ul>
+          <ul class="tech-marquee__list" aria-hidden="true">
+            ${technologyItems}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
     <section class="content-section projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
-        <p class="section-heading__index">Work</p>
         <h2 id="projects-title">Projects</h2>
         <p class="section-heading__intro">
-          This space is ready for project write-ups: the problem, my
-          contribution, and what came out of it.
+          A few of the projects I’ve built, either as part of my studies or in my own time. No projects in this section are to do with my professional career.
         </p>
       </div>
       <ul class="project-list">
@@ -82,26 +113,10 @@ app.innerHTML = `
       </ul>
     </section>
 
-    <section class="content-section about" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="section-heading__index">A little context</p>
-        <h2 id="about-title">About</h2>
-      </div>
-      <div class="about__copy">
-        <p>
-          I’m at university, learning the fundamentals and putting them into
-          practice through internships and my placement year.
-        </p>
-        <p>
-          I’ll add more about what I’m studying, the tools I use, and what I’m
-          looking to learn next as this portfolio grows.
-        </p>
-      </div>
-    </section>
+    
   </main>
 
   <footer class="site-footer">
     <p>Fraser Day <span>—</span> Software engineering</p>
-    <a href="#top">Back to top</a>
   </footer>
 `;
